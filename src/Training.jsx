@@ -1,56 +1,58 @@
-import React,{useMemo,useState,useEffect,useRef} from 'react';
-import {Link,useParams} from 'react-router-dom';
+import React,{useMemo,useState} from 'react';
+import {Link,useParams,useSearchParams} from 'react-router-dom';
 import {TRAININGS,trById,company,iconOf,PH_MAIN,tel,FAQ} from './data.js';
 import {Icon,WaIcon,Faq,Tag,Words,useReveal,NotFound,TrainForm,FaqSection} from './ui.jsx';
 import {TCard} from './cards.jsx';
 import {notify} from './bus.js';
 import {downloadSyllabusPDF} from './syllabus.js';
 const ACC=company.instructorAccreditations;const ACC_TXT='OSCP, OSEE, OSCE, eCXD, eMAPT, eWPTX, eWDP, CEH, CHFI, CISSP, CISM, CISA';
-const CATS=[['all','All Courses ('+TRAININGS.length+')'],['web-appsec','Web & Mobile AppSec'],['offensive-infra','Offensive & Infrastructure'],['soc-defense','SOC & Cloud Defense'],['threat-hunting','Threat Hunting & DFIR'],['re-exploit','Reverse Eng & Exploits'],['auditor-cert','Lead Auditor & Certs']];
+const CATS0=[['all','All Courses ('+TRAININGS.length+')'],['web-appsec','Web & Mobile AppSec'],['offensive-infra','Offensive & Infrastructure'],['soc-defense','SOC & Cloud Defense'],['threat-hunting','Threat Hunting & DFIR'],['re-exploit','Reverse Eng & Exploits'],['auditor-cert','Lead Auditor & Certs']];
+const CATS=[...CATS0,['cloud-course','Cloud Course'],['courses','Courses'],['your-investigator','Your Investigator']];
 const dl=t=>downloadSyllabusPDF(t,o=>notify(o.title,o.body));
 const Contact=({children})=><><div className="tel-h"><Icon n="grad" s={20}/><h2 className="h3x">Contact Us &amp; Free Demo</h2><span className="price">Tel. {PH_MAIN}</span></div>{children}
 <div className="contacts"><a href={tel(PH_MAIN)}><Icon n="phone"/><span><small>TEL:</small><b>{PH_MAIN}</b></span></a><a href={company.contact.whatsapp} target="_blank" rel="noopener noreferrer"><WaIcon s={20}/><span><small>WHATSAPP:</small><b>{PH_MAIN}</b></span></a><a href={'mailto:'+company.contact.emails[1]}><Icon n="mail"/><span><small>EMAIL:</small><b>{company.contact.emails[1]}</b></span></a></div></>;
 
-export function Catalog(){useReveal();const[cat,setCat]=useState('all');const[q,setQ]=useState('');
-const list=useMemo(()=>{const s=q.trim().toLowerCase();return TRAININGS.filter(t=>(cat==='all'||t.category===cat)&&(!s||t.title.toLowerCase().includes(s)||t.code?.toLowerCase().includes(s)||t.summary?.toLowerCase().includes(s)||t.subtitle?.toLowerCase().includes(s)))},[cat,q]);
+export function Catalog(){useReveal();const[params,setParams]=useSearchParams();const cat=params.get('cat')||'all';const setCat=k=>setParams(k==='all'?{}:{cat:k},{replace:true});const[q,setQ]=useState('');
+const list=useMemo(()=>{const s=q.trim().toLowerCase();return TRAININGS.filter(t=>(cat==='all'||t.category===cat||t.also===cat)&&(!s||t.title.toLowerCase().includes(s)||t.code?.toLowerCase().includes(s)||t.summary?.toLowerCase().includes(s)||t.subtitle?.toLowerCase().includes(s)))},[cat,q]);
 return <>
 <div className="crumbbar"><div className="wrap"><Link className="back" to="/"><Icon n="back" s={16}/>Back to Home</Link><div className="trail"><span>The Hacktivists</span><span>/</span><span className="cap">Training Academy</span><span>/</span><b>All 40+ Certifications</b></div></div></div>
-<section className="p-hero cat-hero"><div className="glow g1"/><div className="glow g2"/><div className="wrap center"><Tag red>IT SECURITY TRAINING ACCORDING TO INDUSTRY REQUIREMENTS</Tag><h1 data-w><Words parts={[['Cybersecurity & Offensive Security '],['Professional Trainings','c']]}/></h1>
+<section className="p-hero cat-hero"><div className="wrap center"><Tag red>IT SECURITY TRAINING ACCORDING TO INDUSTRY REQUIREMENTS</Tag><h1 data-w><Words parts={[['Cybersecurity & Offensive Security '],['Professional Trainings','c']]}/></h1>
 <p className="lead" data-r>40+ hands-on offensive and defensive cybersecurity programs. Master web application hacking, enterprise infrastructure pivoting, SIEM analysis, and threat hunting with 24/7 dedicated cloud cyber range access.</p>
 <div className="rib" data-r><div><b>40+</b><span>Hands-on Courses</span></div><div><b>24/7</b><span>Cloud Cyber Ranges</span></div><div><b>100%</b><span>Hands-On Training</span></div><div><b>Free</b><span>Live Instructor Demo</span></div></div>
 <div className="searchbar" data-r><Icon n="search" s={18}/><input type="search" value={q} onChange={e=>setQ(e.target.value)} placeholder="Search by course name, acronym (AWSE, PSA, AIEE...) or topic..." aria-label="Search courses"/>{q&&<button type="button" onClick={()=>setQ('')}>Clear</button>}</div>
 <div className="tabs" role="tablist" data-r>{CATS.map(([k,l])=><button key={k} role="tab" aria-selected={cat===k} className={cat===k?'on':''} onClick={()=>setCat(k)}>{l}</button>)}</div></div></section>
-<section className="sec tight"><div className="wrap">{list.length===0?<div className="empty"><p>No courses match your search criteria.</p><button className="btn btn-ghost" onClick={()=>{setQ('');setCat('all')}}>Reset Filters</button></div>:<div className="cards">{list.map(t=><TCard key={t.id} t={t} pop/>)}</div>}</div></section>
+<section className="sec tight"><div className="wrap">{list.length===0?<div className="empty"><p>No courses match your search criteria.</p><button className="btn btn-ghost" onClick={()=>{setQ('');setCat('all')}}>Reset Filters</button></div>:<div className="tg tg3">{list.map((t,i)=><TCard key={t.id} t={t} i={i} pop/>)}</div>}</div></section>
 <FaqSection items={FAQ.training}/>
 <section className="sec alt"><div className="wrap two"><div className="panel" data-r><Tag><Icon n="users" s={14}/>ABOUT INSTRUCTORS</Tag><h3 className="h3x">Certified Industry Veterans</h3><p>Our Instructors holds a wide range of accreditation like {ACC_TXT}.</p><ul className="pills">{ACC.slice(0,8).map(a=><li key={a}>{a}</li>)}</ul><p>Every course is taught directly by practicing ethical hackers and penetration testers who actively test Fortune 500 infrastructure.</p></div>
 <div className="panel" data-r><Tag red><Icon n="award" s={14}/>WILL I GET A CERTIFICATE?</Tag><h3 className="h3x">Hands-On Practical Attestation</h3><p>Once you satisfy the requirements of the final practical certification test, you will be awarded an official course certificate and certification title.</p><p>All credentials feature a globally verifiable certification ID and 24-hour hands-on cyber range evaluation, giving employers verifiable proof of offensive security competency.</p><div className="note"><Icon n="shieldcheck" s={18}/>Verifiable on LinkedIn, resumes &amp; HR databases</div></div></div></section>
 <section className="sec" id="demo-inquiry"><div className="wrap narrow"><div className="panel" data-r><Contact><p className="sub">Inspect course materials, explore live cyber ranges, and discuss flexible weekday or weekend batches.</p></Contact><TrainForm variant="catalog" defaultCourse="AWSE - Advanced Web Security Expert"/></div></div></section></>}
 
 
-/* Curriculum roadmap: no container, a glowing track that fills as you scroll, one node per module. Only transforms/opacity animate (60fps). */
-function Curriculum({t,mods,ex,setEx,all,dl}){const sec=useRef(),fill=useRef();
-useEffect(()=>{const el=sec.current;if(!el)return;let raf=0;
-const calc=()=>{raf=0;const r=el.getBoundingClientRect(),vh=innerHeight;const p=Math.max(0,Math.min(1,(vh*.55-r.top)/r.height));if(fill.current)fill.current.style.transform=`scaleY(${p})`};
-const on=()=>{if(!raf)raf=requestAnimationFrame(calc)};calc();addEventListener('scroll',on,{passive:true});addEventListener('resize',on);
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in')}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'});el.querySelectorAll('.cm').forEach(n=>io.observe(n));
-return()=>{removeEventListener('scroll',on);removeEventListener('resize',on);io.disconnect();cancelAnimationFrame(raf)}},[mods]);
-return <section className="sec curr" ref={sec}><div className="wrap"><div className="curr-h" data-r><div><Tag>{t.code} CURRICULUM • {mods.length} MODULES</Tag><h2>Your Learning Roadmap</h2><p className="sub">Follow the exact module-by-module practical path from the official <b>{t.title}</b> syllabus, from lab setup to the final practical exam.</p></div>
+/* topics are plain strings, or [depth,text] pairs taken from the course PDF */
+function Topics({items}){const root=[];const path=[];items.forEach(x=>{const[d,text]=Array.isArray(x)?x:[0,x];const node={text,kids:[]};const depth=Math.min(d,path.length);(depth?path[depth-1].kids:root).push(node);path.length=depth;path.push(node)});
+const list=(ns,d)=><ul className={'tp tp'+d}>{ns.map((n,k)=><li key={k}>{n.text}{n.kids.length>0&&list(n.kids,d+1)}</li>)}</ul>;
+return list(root,0)}
+
+/* Curriculum: a sticky module index beside high-contrast module cards. */
+function Curriculum({t,mods,ex,setEx,all,dl}){
+const num=(m,i)=>m.number||'Module '+String(i+1).padStart(2,'0');
+return <section className="sec curr"><div className="wrap"><div className="curr-h" data-r><div><Tag>{t.code} CURRICULUM • {mods.length} MODULES</Tag><h2>Course Modules</h2><p className="sub">The module-by-module practical path for <b>{t.title}</b>.</p></div>
 <div className="curr-a"><button type="button" className="btn btn-primary btn-sm" onClick={()=>dl(t)}><Icon n="download" s={16}/>Download Syllabus PDF</button><div className="mini"><button type="button" onClick={()=>all(true)}>Expand All</button><button type="button" onClick={()=>all(false)}>Collapse All</button></div></div></div>
-<div className="track"><div className="rail" aria-hidden="true"><i className="rail-f" ref={fill}/></div>
-{mods.map((m,i)=>{const open=ex[i]!==false;const n=String(i+1).padStart(2,'0');return <article key={i} className={'cm'+(open?' open':'')}><div className="cm-node" aria-hidden="true"><span>{n}</span></div><div className="cm-body"><span className="cm-ghost" aria-hidden="true">{n}</span>
-<button type="button" className="cm-t" aria-expanded={open} onClick={()=>setEx(p=>({...p,[i]:p[i]===false}))}><span><small>{m.number||'Module '+n}<em>{m.topics?.length||0} topics</em></small><h3>{m.title}</h3></span><Icon n="chev" s={20}/></button>
-<div className="cm-b"><ul>{m.topics?.map((x,k)=><li key={k}><i/>{x}</li>)}</ul></div></div></article>})}
-<div className="cm-end"><div className="cm-node fin" aria-hidden="true"><Icon n="award" s={22}/></div><div><b>Final practical exam &amp; certification</b><span>Earn your verifiable {t.code} credential</span></div></div></div></div></section>}
+<div className="curr-g"><div className="curr-l">{mods.map((m,i)=>{const n=m.topics?.length||0;const open=n>0&&(ex[i]??i===0);const head=<span><small>{num(m,i)}{n>0&&<em>{n} {n===1?'topic':'topics'}</em>}</small><span className="cm-n">{m.title}</span></span>;return <React.Fragment key={i}>{m.section&&<h3 className="cm-sec">{m.section}</h3>}<article id={'module-'+i} className={'cm'+(open?' open':'')}>
+<h3>{n>0?<button type="button" className="cm-t" aria-expanded={open} aria-controls={'module-b-'+i} onClick={()=>setEx(p=>({...p,[i]:!open}))}>{head}<Icon n="chev" s={22}/></button>:<div className="cm-t">{head}</div>}</h3>
+{n>0&&<div className="cm-b" id={'module-b-'+i} hidden={!open}><Topics items={m.topics}/></div>}</article></React.Fragment>})}
+<div className="cm-end"><Icon n="award" s={28}/><div><b>Final practical exam &amp; certification</b><span>Earn your verifiable {t.code} credential</span></div></div></div>
+<aside className="crt"><h3>Earn your certificate</h3><div className="crt-p"><Icon n="award" s={40}/><em>Certificate of Completion</em><b>{t.title}</b><small>{t.code} · The Hacktivists Security</small></div><ul><li><Icon n="clock" s={16}/>{t.duration}</li><li><Icon n="terminal" s={16}/>Online hands-on training</li><li><Icon n="shieldcheck" s={16}/>Verifiable certification ID</li></ul></aside></div></div></section>}
 
 export function Detail(){const{id}=useParams();const t=trById(id);useReveal(id);const[ex,setEx]=useState({});
 if(!t)return <NotFound/>;const mods=t.modules||[];const all=v=>setEx(Object.fromEntries(mods.map((_,i)=>[i,v])));
 const toForm=()=>document.getElementById('training-quote-form')?.scrollIntoView({behavior:'smooth'});
 return <div key={id}>
 <div className="crumbbar"><div className="wrap"><Link className="back" to="/training"><Icon n="back" s={16}/>Back to All Courses &amp; Programs</Link><div className="trail"><span>Training</span><span>/</span><span className="cap">{t.category}</span><span>/</span><b>{t.title}</b></div></div></div>
-<section className="p-hero"><div className="glow g1"/><div className="wrap p-grid"><div><div className="p-meta"><div className="ico"><Icon n={iconOf(t)}/></div>{t.code&&<span className="code">{t.code}</span>}<span className="badge">{t.badge}</span>{t.price&&<span className="price">From {t.price}</span>}</div>
+<section className="p-hero"><div className="wrap p-grid"><div><div className="p-meta"><div className="ico"><Icon n={iconOf(t)}/></div>{t.code&&<span className="code">{t.code}</span>}<span className="badge">{t.badge}</span>{t.price&&<span className="price">From {t.price}</span>}</div>
 <h1 data-w>{t.title}</h1><p className="lead" data-r>{t.description||t.summary}</p>
 <div className="row" data-r><button className="btn btn-primary" onClick={toForm}><Icon n="spark" s={18}/>Register for a Free Demo<Icon n="right" s={18}/></button><button className="btn btn-ghost" onClick={()=>dl(t)}><Icon n="download" s={18}/>Download PDF Syllabus</button><a className="btn btn-ghost" href={company.contact.whatsapp} target="_blank" rel="noopener noreferrer"><WaIcon/>Chat on WhatsApp</a></div></div>
-<div className="mcard panel" data-r><h4>Course Details &amp; Lab Access</h4><div className="mrow"><div><small>DURATION</small><b>{t.duration}</b></div><Icon n="clock"/></div><div className="mrow"><div><small>TARGET LEVEL</small><b>{t.level||'All Tiers'}</b></div><Icon n="award"/></div><div className="mrow"><div><small>DELIVERY MODE</small><b>{t.mode||'Live Labs & Ranges'}</b></div><Icon n="terminal"/></div><p className="note">Includes individual cyber range credentials, recorded sessions, exam guidance, and verifiable completion certification.</p></div></div></section>
+<div className="mcard panel" data-r><h4>Course Details &amp; Lab Access</h4><div className="mrow"><div><small>DURATION</small><b>{t.duration}</b></div><Icon n="clock"/></div><div className="mrow"><div><small>TARGET LEVEL</small><b>{t.level||'All Tiers'}</b></div><Icon n="award"/></div><div className="mrow"><div><small>DELIVERY MODE</small><b>Online Hands-On Training</b></div><Icon n="terminal"/></div></div></div></section>
 <section className="sec alt"><div className="wrap narrow"><div className="panel spot" data-r><Tag><Icon n="book" s={14}/>COURSE OVERVIEW</Tag><h2 className="h3x">{t.code?`${t.code} — `:''}{t.title} Overview</h2><p className="sub">{t.description||t.summary}</p><div className="callout">This training, although based on the offensive approach, provides the most excellent exercises to solve modern cybersecurity and application security issues discovered during real-world bug bounty hunting, enterprise red team operations, and compliance assessments. Every participant receives 24/7 access to our cloud-hosted cyber range loaded with realistic targets.</div></div></div></section>
 {mods.length>0&&<Curriculum t={t} mods={mods} ex={ex} setEx={setEx} all={all} dl={dl}/>}
 <section className="sec alt"><div className="wrap narrow"><div className="panel" data-r><Tag><Icon n="users" s={14}/>ABOUT INSTRUCTORS</Tag><h2 className="h3x">Learn Directly from Industry-Leading Practitioners</h2><p className="sub">Our Instructors holds a wide range of accreditation like <b>{ACC_TXT}.</b></p><ul className="pills">{ACC.map(a=><li key={a}>{a}</li>)}</ul><p className="sub">All courses at The Hacktivists are taught live by battle-tested ethical hackers and certified lead auditors who actively perform enterprise penetration tests, exploit research, and incident investigations for multinational corporations. You gain hands-on, unscripted troubleshooting skills instead of passive slide watching.</p></div></div></section>

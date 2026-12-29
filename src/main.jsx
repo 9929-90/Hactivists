@@ -1,12 +1,15 @@
 import React,{useEffect,useRef,useState,lazy,Suspense} from 'react';
 import {createRoot} from 'react-dom/client';
-import {BrowserRouter,Routes,Route,useLocation} from 'react-router-dom';
+import {BrowserRouter,Routes,Route,Navigate,useLocation} from 'react-router-dom';
 import {NotFound} from './ui.jsx';
-import {Header,Footer,MobileBar,Overlays} from './layout.jsx';
+import {Header,Footer,Overlays} from './layout.jsx';
 import Home from './Home.jsx';
-const L=n=>lazy(()=>import('./Pages.jsx').then(m=>({default:m[n]})));const About=L('About'),Contact=L('Contact'),ServicesList=L('ServicesList'),Solutions=L('Solutions');
+const L=n=>lazy(()=>import('./Pages.jsx').then(m=>({default:m[n]})));const About=L('About'),Contact=L('Contact'),ServicesList=L('ServicesList'),Infra=lazy(()=>import('./Infra.jsx'));
 import './styles.css';
-const WAIT=1000;
+import './redesign.css';
+import './design-system.css';
+import './visibility-fix.css';
+const WAIT=150;
 const ServicePage=lazy(()=>import('./ServicePage.jsx')),Catalog=lazy(()=>import('./Training.jsx').then(m=>({default:m.Catalog}))),Detail=lazy(()=>import('./Training.jsx').then(m=>({default:m.Detail})));
 import('./ServicePage.jsx');import('./Training.jsx');import('./Pages.jsx'); /* warm chunks so a page renders the instant the wait ends */
 
@@ -26,10 +29,10 @@ if(loc.pathname===shown.pathname){setShown(loc);dispatchEvent(new Event('nav-don
 dispatchEvent(new Event('nav-start'));const a=setTimeout(()=>setLeave(true),Math.max(0,WAIT-380));
 const t=setTimeout(()=>{setLeave(false);setShown(loc);land(loc);dispatchEvent(new Event('nav-done'))},WAIT);
 return()=>{clearTimeout(a);clearTimeout(t)}},[loc]);
-return <main key={shown.pathname} className={'pg'+(leave?' leave':'')}><Suspense fallback={<div className="phero"/>}><Routes location={shown}><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="/services" element={<ServicesList/>}/><Route path="/solutions" element={<Solutions/>}/><Route path="/services/:id" element={<ServicePage/>}/><Route path="/training" element={<Catalog/>}/><Route path="/training/:id" element={<Detail/>}/><Route path="*" element={<NotFound/>}/></Routes></Suspense></main>}
+return <main key={shown.pathname} className={'pg'+(leave?' leave':'')}><Suspense fallback={<div className="phero"/>}><Routes location={shown}><Route path="/" element={<Home/>}/><Route path="/about" element={<About/>}/><Route path="/contact" element={<Contact/>}/><Route path="/services" element={<ServicesList/>}/><Route path="/solutions" element={<Navigate to="/services" replace/>}/><Route path="/infrastructure" element={<Infra/>}/><Route path="/services/:id" element={<ServicePage/>}/><Route path="/training" element={<Catalog/>}/><Route path="/training/:id" element={<Detail/>}/><Route path="*" element={<NotFound/>}/></Routes></Suspense></main>}
 
 /* cursor spotlight on cards: one delegated listener, rAF-throttled */
 function useSpot(){useEffect(()=>{let r=0,e0;const f=()=>{r=0;const c=e0.target.closest&&e0.target.closest('.spot');if(!c)return;const b=c.getBoundingClientRect();c.style.setProperty('--mx',e0.clientX-b.left+'px');c.style.setProperty('--my',e0.clientY-b.top+'px')};
 const m=e=>{e0=e;if(!r)r=requestAnimationFrame(f)};addEventListener('pointermove',m,{passive:true});return()=>removeEventListener('pointermove',m)},[])}
-function App(){useSpot();return <BrowserRouter><TopLine/><Header/><Shell/><Footer/><MobileBar/><Overlays/></BrowserRouter>}
+function App(){useSpot();return <BrowserRouter><TopLine/><Header/><Shell/><Footer/><Overlays/></BrowserRouter>}
 createRoot(document.getElementById('root')).render(<App/>);

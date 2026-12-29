@@ -1,6 +1,6 @@
-import React,{useEffect,useState} from 'react';import {Link,useLocation} from 'react-router-dom';import {site,services,groups} from './data.js';import Art from './Art.jsx';
+import React,{useEffect,useState} from 'react';import {Link,useLocation} from 'react-router-dom';import {site,services,groups} from './data.js';
 export function useReveal(dep){useEffect(()=>{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('[data-r]').forEach(el=>io.observe(el));return()=>io.disconnect()},[dep])}
-export function Hero({title,lead,crumb,art}){return <section className="phero"><div className={'wrap'+(art?' ha':'')}><div>{crumb&&<p className="crumb">{crumb}</p>}<h1>{title}</h1>{lead&&<p className="lead">{lead}</p>}</div>{art&&<div className="hart"><Art k={art}/></div>}</div></section>}
+export function Hero({title,lead,crumb}){return <section className="phero"><div className="wrap"><div>{crumb&&<p className="crumb">{crumb}</p>}<h1>{title}</h1>{lead&&<p className="lead">{lead}</p>}</div></div></section>}
 export function Form({types}){const{state}=useLocation();const[sent,setSent]=useState(false);const opts=types||[...groups.map(g=>g.t),...services.map(s=>s.title)];
 const go=e=>{e.preventDefault();const f=new FormData(e.target);const body=`Name: ${f.get('n')}\nCompany: ${f.get('c')}\nTopic: ${f.get('s')}\n\n${f.get('m')}`;
 location.href=`mailto:${site.email}?subject=${encodeURIComponent('Enquiry: '+f.get('s'))}&body=${encodeURIComponent(body)}`;setSent(true)};

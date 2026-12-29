@@ -9,6 +9,8 @@ export default {
  "android-app-vapt": "phone2",
  "api-testing": "api",
  "ios-pentesting": "phone2",
+ "network-vapt": "wifi",
+ "ai-pentesting": "cpu",
  "cloud-security": "cloud",
  "hipaa-pcidss": "filecheck",
  "vciso-advisory": "briefcase",

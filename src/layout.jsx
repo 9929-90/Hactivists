@@ -1,11 +1,14 @@
 import React,{useEffect,useState} from 'react';
 import {Link,NavLink,useLocation,useNavigate} from 'react-router-dom';
-import {SERVICES,SOLUTIONS,TRAININGS,TOPICS,company,trByCode,iconOf,NUM1,NUM2,PH_MAIN,tel} from './data.js';
+import {SERVICES,ALL_SVC,TRAININGS,TOPICS,company,trByCode,iconOf,NUM1,NUM2,PH_MAIN,tel} from './data.js';
 import {Icon,WaIcon,Tag} from './ui.jsx';
 import {openConsult,notify,mailto} from './bus.js';
+import ServicesMenu from './ServicesMenu.jsx';
+import {MenuCol} from './MenuCol.jsx';
+import {INFRA} from './data/infra.js';
 
-function Dd({label,to,active,small,children}){const[shut,setShut]=useState(false);
-return <div className={'dd'+(shut?' shut':'')} onMouseLeave={()=>setShut(false)}><Link to={to} className={'dd-l'+(active?' active':'')}>{label}<Icon n="chev" s={14}/></Link>
+function Dd({label,to,active,small,children,kind=''}){const[shut,setShut]=useState(false);
+return <div className={'dd '+kind+(shut?' shut':'')} onMouseLeave={()=>setShut(false)}><Link to={to} className={'dd-l'+(active?' active':'')}>{label}<Icon n="chev" s={14}/></Link>
 <div className={'dd-m'+(small?' sm':'')} onClick={()=>{setShut(true);document.activeElement?.blur?.()}}>{children}</div></div>}
 
 export function Header(){const[o,setO]=useState(false);const[sc,setSc]=useState(false);const{pathname,hash}=useLocation();
@@ -14,15 +17,13 @@ useEffect(()=>{const f=()=>setSc(scrollY>24);f();addEventListener('scroll',f,{pa
 const home=pathname==='/';
 return <><header className={'hdr'+(sc||o?' sc':'')}><div className="wrap hdr-in"><Link to="/" className="logo" aria-label="The Hacktivists Security home"><img src="/images/logo.png" alt="The Hacktivists" width="140" height="34"/></Link>
 <nav className="nav dsk" aria-label="Main"><NavLink to="/" end>Home</NavLink>
-<Dd label="Solutions" to="/solutions" active={pathname.startsWith('/solutions')}><div className="dd-h">KEY FRAMEWORKS &amp; REGULATIONS</div>{SOLUTIONS.map(it=><Link key={it.id} className="dd-i" to={'/services/'+it.id}><span><b>{it.name}</b><small>{it.desc}</small></span><Icon n="right" s={16}/></Link>)}</Dd>
-<Dd label="Services" to="/services" active={pathname.startsWith('/services')}><div className="dd-h">AUDIT • VAPT • LEADERSHIP</div>{SERVICES.map(s=>s.subServices?.length?<div className="dd-row" key={s.id}><Link className="dd-i" to={'/services/'+s.id}><span><b>{s.title}</b><small>{s.badge}</small></span><Icon n="right" s={16}/></Link>
-<div className="dd-fly">{s.subServices.map(x=><Link key={x.id} className="dd-i" to={'/services/'+x.id}><span className="ic"><Icon n={iconOf(x)} s={16}/>{x.title}</span><Icon n="right" s={16}/></Link>)}</div></div>:<Link key={s.id} className="dd-i" to={'/services/'+s.id}><span><b>{s.title}</b><small>{s.badge}</small></span><Icon n="right" s={16}/></Link>)}</Dd>
-<Dd label="Training" to="/training" active={pathname.startsWith('/training')}><div className="dd-h">ACADEMY • 40+ COURSES</div>{TRAININGS.slice(0,4).map(t=><Link key={t.id} className="dd-i" to={'/training/'+t.id}><span><b>{t.code} — {t.title}</b><small>{t.badge}</small></span><span className="pr">{t.price}</span></Link>)}<Link className="dd-all" to="/training">Explore All 40+ Courses →</Link></Dd>
-<Dd label="Company" to="/about" active={pathname==="/about"||pathname==="/contact"} small><Link className="dd-i" to="/about"><span><b>About Us</b><small>Our Mission &amp; Values</small></span><Icon n="right" s={16}/></Link><Link className="dd-i" to="/contact"><span><b>Contact Us</b><small>Multi-Hub Locations</small></span><Icon n="right" s={16}/></Link></Dd></nav>
+<Dd label="Services" to="/services" active={pathname.startsWith('/services')||pathname==='/infrastructure'}><ServicesMenu/></Dd>
+<Dd label="Training" to="/training" active={pathname.startsWith('/training')} kind="dd-training"><div className="pm"><MenuCol title="Popular courses">{TRAININGS.slice(0,4).map(t=><Link key={t.id} to={'/training/'+t.id}>{t.title}</Link>)}</MenuCol><MenuCol title="Academy"><Link to="/training?cat=cloud-course">Cloud Course</Link><Link to="/training?cat=courses">Courses</Link><Link to="/training?cat=your-investigator">Your Investigator</Link><Link to="/training">All courses</Link></MenuCol></div></Dd>
+<Dd label="Company" to="/about" active={pathname==="/about"||pathname==="/contact"} kind="dd-co"><div className="pm"><MenuCol title="Company"><Link to="/about">About Us</Link><Link to="/contact">Contact Us</Link></MenuCol></div></Dd></nav>
 <div className="hdr-act dsk"><a className="tel num" href={tel(PH_MAIN)}><Icon n="phone" s={16}/><span>{PH_MAIN}</span></a><button className="btn btn-primary btn-sm" onClick={openConsult}>Book a Free Consultation</button></div>
 <div className="mob-act"><button className="btn btn-primary btn-sm" onClick={openConsult}>Consult</button><button className="burger" aria-label="Menu" aria-expanded={o} onClick={()=>setO(!o)}><i/><i/></button></div></div>
-<div className="qrow" aria-label="Quick access"><Link to="/solutions">Solutions</Link><Link to="/services">Services</Link><Link to="/about">About Us</Link><Link to="/contact">Contact</Link></div></header>
-<div className={'drawer'+(o?' open':'')} aria-hidden={!o}><Link to="/"><span>Home</span>{home&&<em>Current</em>}</Link><Link to="/solutions">Solutions</Link><Link to="/services">Compliance Services</Link><Link to="/training"><span>Training Programs (40+ Courses)</span><em>Explore</em></Link><div className="dr-h">Company</div><Link className="sub" to="/about">About Us (Our Mission &amp; Values)</Link><Link className="sub" to="/contact">Contact Us &amp; Multi-Hub Locations</Link>
+</header>
+<div className={'drawer'+(o?' open':'')} aria-hidden={!o}><Link to="/"><span>Home</span>{home&&<em>Current</em>}</Link><details className="dr-s"><summary>IT InfoSec<Icon n="chev" s={16}/></summary><Link to="/services">All InfoSec Services</Link>{ALL_SVC.map(x=><Link key={x.id} to={'/services/'+x.id}>{x.title}</Link>)}</details><details className="dr-s"><summary>IT Infra<Icon n="chev" s={16}/></summary>{INFRA.map(x=><Link key={x.id} to={'/infrastructure#'+x.id}>{x.name}</Link>)}</details><details className="dr-s"><summary>Training<Icon n="chev" s={16}/></summary><Link to="/training">All courses</Link><Link to="/training?cat=cloud-course">Cloud Course</Link><Link to="/training?cat=courses">Courses</Link><Link to="/training?cat=your-investigator">Your Investigator</Link></details><div className="dr-h">Company</div><Link className="sub" to="/about">About Us (Our Mission &amp; Values)</Link><Link className="sub" to="/contact">Contact Us &amp; Multi-Hub Locations</Link>
 <div className="dr-act"><a className="btn btn-ghost" href={tel(PH_MAIN)}><Icon n="phone" s={18}/>{PH_MAIN}</a><a className="btn btn-primary" href={company.contact.whatsapp} target="_blank" rel="noopener noreferrer"><WaIcon/>WhatsApp Admissions</a></div></div></>}
 
 export function Footer(){const L=(to,t)=><li><Link to={to}>{t}</Link></li>;
@@ -30,9 +31,9 @@ return <footer className="ftr"><div className="wrap"><div className="ftr-grid"><
 <div><h4>FRAMEWORKS</h4><ul>{L('/services/'+SERVICES[0].id,'ISO 27001 Certification')}{L('/services/'+SERVICES[1].id,'SOC 2 Type I & II')}{L('/services/'+SERVICES[2].id,'ISO 42001 AI Governance')}{L('/services/'+SERVICES[3].id,'DPDP Act (India)')}{L('/services/'+SERVICES[4].id,'VAPT Penetration Testing')}</ul></div>
 <div><h4>TRAINING PROGRAMS</h4><ul>{L('/training','All 40+ Certifications')}{L('/training/'+trByCode('AWSE').id,'AWSE — Web Security Expert')}{L('/training/'+trByCode('AWAE').id,'AWAE — API Attacks & Exploit')}{L('/training/'+trByCode('AIEE').id,'AIEE — Advanced Infra Exploit')}{L('/training/'+trByCode('PSA').id,'PSA — Professional SOC Analyst')}</ul></div>
 <div><h4>OUR HUBS</h4><ul className="hubs"><li><b>Head Office:</b> 504-505 City Center, Shakti Nagar, Udaipur</li><li><b>Mumbai Desk:</b> Udyog Nagar, Goregaon West, Mumbai</li><li><b>Jaipur Office:</b> Govindam Tower, Kalwar Road, Jaipur</li></ul></div></div>
-<div className="fbar"><span>© {new Date().getFullYear()} The Hacktivists Security. All rights reserved.</span><span className="legal"><span>Privacy Policy</span><span>•</span><span>Terms of Engagement</span><span>•</span><span>Non-Disclosure Assurance</span></span></div></div></footer>}
+<div className="fline"><button type="button" className="btn btn-primary btn-sm" onClick={openConsult}>Get started<Icon n="right" s={16}/></button></div>
+<div className="fbar"><span>© {new Date().getFullYear()} The Hacktivists Security. All rights reserved.</span><span className="legal"><span>Privacy Policy</span><span>•</span><span>Terms of Engagement</span><span>•</span><span>Non-Disclosure Assurance</span></span></div></div><div className="fmark" aria-hidden="true">Hacktivists</div></footer>}
 
-export const MobileBar=()=><div className="mbar"><a className="btn btn-red" href={tel(PH_MAIN)}>Call now</a><a className="btn btn-primary" href={company.contact.whatsapp}>WhatsApp</a></div>;
 
 const Modal=({onClose,children})=>{useEffect(()=>{const k=e=>e.key==='Escape'&&onClose();addEventListener('keydown',k);document.body.style.overflow='hidden';return()=>{removeEventListener('keydown',k);document.body.style.overflow=''}},[onClose]);
 return <div className="mdl" onMouseDown={e=>e.target===e.currentTarget&&onClose()}><div className="mdl-b" role="dialog" aria-modal="true"><button className="mdl-x" aria-label="Close" onClick={onClose}><Icon n="x" s={18}/></button>{children}</div></div>};

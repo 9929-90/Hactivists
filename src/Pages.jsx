@@ -1,10 +1,11 @@
+import {AboutBlock} from './sections.jsx';
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
-import {SERVICES,SOLUTIONS,svcById,iconOf,FAQ} from './data.js';
+import {SERVICES,SOLUTIONS,svcById,iconOf,FAQ,company,tel,NUM1,NUM2} from './data.js';
 import {WaysToEngage,Frameworks} from './Extra.jsx';
 import {Icon,Words,Tag,useReveal,PageHero,FaqSection,ContactForm} from './ui.jsx';
 import {SvcCard} from './cards.jsx';
-import {Direct,Offices,Overview} from './blocks.jsx';
+import {Overview,HUB} from './blocks.jsx';
 import {openConsult} from './bus.js';
 const TABS=[['all','All Services'],['compliance','Compliance & Audits'],['security','Offensive Security'],['advisory','Advisory & vCISO']];
 const EXPERTISE=[['Information Security & ISO 27001','Gap assessments, risk assessments, information security policies, control implementation, and certification readiness.'],['SOC 2 Readiness & Compliance','Trust Services Criteria gap analysis, control design, documentation, evidence preparation, and audit readiness.'],['Data Protection & Privacy','Support for India’s Digital Personal Data Protection (DPDP) requirements, privacy governance, and data protection practices.'],['Cybersecurity Assessments','Vulnerability assessments, penetration testing, security reviews, and remediation guidance.'],['Governance, Risk & Compliance (GRC)','Risk management frameworks, internal control reviews, security governance, and compliance roadmaps.'],['Security Operations & Incident Response','Security monitoring improvement, threat detection strategies, incident response planning, and operational readiness.']];
@@ -12,9 +13,10 @@ const STEPS=[['1. Assess','Evaluate your existing security posture, business ris
 const WHY=['Expert-Led Consulting: Tailored to your objectives','Risk-Based Prioritization: Focus on gaps that matter most','Practical Implementation: Real-world operational support','End-to-End Guidance: From gap analysis to audit defense','Business-Aligned Solutions: Respecting your team’s bandwidth','Long-Term Security Mindset: Sustainable continuous compliance'];
 
 export function About(){useReveal();return <>
-<section className="phero"><div className="glow g1"/><div className="wrap"><Tag>ABOUT HACKTIVISTS SECURITY</Tag><h1 data-w><span className="ln"><Words parts={[['Cybersecurity Confidence.']]}/></span><span className="ln"><Words start={2} parts={[['Compliance Simplified.','c']]}/></span></h1>
+<section className="phero"><div className="wrap"><Tag>ABOUT HACKTIVISTS SECURITY</Tag><h1 data-w><span className="ln"><Words parts={[['Cybersecurity Confidence.']]}/></span><span className="ln"><Words start={2} parts={[['Compliance Simplified.','c']]}/></span></h1>
 <p className="lead" data-r>At Hacktivists Security, we help businesses navigate the complexities of cybersecurity, risk management, and regulatory compliance with confidence. Our goal is to make security more effective, compliance more manageable, and risk management more practical through expert-led consulting and business-focused solutions.</p>
 <p className="lead" data-r>As cyber threats evolve and regulatory expectations grow, organizations need more than technical safeguards. They need a structured approach to information security, governance, risk, and compliance. We work with businesses to identify security gaps, strengthen internal controls, protect sensitive information, and build a resilient security posture aligned with their business objectives.</p></div></section>
+<AboutBlock/>
 <section className="sec tight"><div className="wrap"><div className="mission panel spot" data-r><div className="tag"><i/>OUR MISSION</div><h3>Bridging Regulatory Demands &amp; Practical Implementation</h3><p>Our mission is to simplify cybersecurity and compliance while helping organizations build stronger, safer, and more resilient businesses. We aim to bridge the gap between regulatory requirements and practical implementation by delivering tailored guidance, actionable recommendations, and structured compliance roadmaps that support long-term security and business growth.</p></div>
 <div className="blk"><h3 className="blk-h" data-r>Our Core Expertise</h3><div className="cards">{EXPERTISE.map(([t,d],i)=><article className="card spot" key={t} data-r style={{'--d':(i%3)*80+'ms'}}><span className="idx">0{i+1}</span><h4>{t}</h4><p>{d}</p></article>)}</div></div></div></section>
 <section className="sec alt"><div className="wrap"><div className="sh"><Tag>OUR METHODOLOGY</Tag><h2 data-w><Words parts={[['Compliance Without Complexity']]}/></h2></div><ol className="steps6">{STEPS.map(([t,d],i)=><li key={t} data-r style={{'--d':(i%3)*80+'ms'}}><b>{t}</b><span>{d}</span></li>)}</ol></div></section>
@@ -23,11 +25,19 @@ export function About(){useReveal();return <>
 <div className="cta-card spot" data-r><h4>Let’s Build a More Secure Future</h4><p>Partner with Hacktivists Security to strengthen your cybersecurity, simplify compliance, and build lasting trust with your customers.</p><button className="btn btn-primary" onClick={openConsult}>Schedule Your Free Strategy Call</button></div></div></section>
 <FaqSection alt items={FAQ.about}/></>}
 
-export function Contact(){useReveal();return <>
-<PageHero tag="DIRECT ACCESS • OFFICES" title="Get In Touch With Our Team" lead="Reach our lead auditors and admissions directors directly via phone, WhatsApp, or email across our offices."/>
-<section className="sec tight"><div className="wrap"><Direct/><Offices/></div></section>
-<section className="sec alt"><div className="wrap narrow"><div className="panel" data-r><div className="sh"><h2 className="h3x">Send Us a Message</h2><p>Share your requirements and our lead auditor will get back to you.</p></div><ContactForm/></div></div></section>
-<FaqSection items={FAQ.contact}/></>}
+export function Contact(){useReveal();const mail=company.contact.emails[0];return <>
+<section className="sec ct"><div className="wrap">
+<div className="ct-left">
+<header><h1>Get In Touch With Our Team</h1><p>Reach our lead auditors and admissions directors directly via phone, WhatsApp, or email across our offices.</p></header>
+<ul>
+<li><i><Icon n="mail" s={18}/></i><a href={'mailto:'+mail}>{mail}</a></li>
+{company.offices.map((o,i)=><li key={o.name}><i><Icon n="building" s={18}/></i><address><b>{o.name}</b><br/>{o.address}<small>{HUB[i]}</small></address></li>)}
+<li><i><Icon n="phone" s={18}/></i><span><a href={tel(NUM1)}>{NUM1}</a>, <a href={tel(NUM2)}>{NUM2}</a><br/><a href={company.contact.whatsapp} target="_blank" rel="noopener noreferrer">Chat on WhatsApp</a></span></li>
+</ul>
+</div>
+<div className="ct-form"><ContactForm/></div>
+</div></section>
+</>}
 
 export function ServicesList(){useReveal();const[cat,setCat]=useState('all');const list=cat==='all'?SERVICES:SERVICES.filter(s=>s.category===cat);return <>
 <PageHero tag="OUR CAPABILITIES" title="Cybersecurity & Compliance Services" lead="Turnkey consulting, penetration testing, and fractional leadership delivered by certified lead auditors."/>

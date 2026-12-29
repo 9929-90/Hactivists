@@ -24,7 +24,7 @@ financials:{subtotal:fmt(q.sub),taxGST18:fmt(q.tax),grandTotal:fmt(q.tot),milest
 const u=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download=`${ref}-The-Hacktivists.json`;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(u)};
 const set=(k,v)=>setCl(c=>({...c,[k]:v}));
 return <>
-<section className="phero"><div className="glow g1"/><div className="wrap"><Tag>Interactive Pricing Tool</Tag>
+<section className="phero"><div className="wrap"><Tag>Interactive Pricing Tool</Tag>
 <h1 data-w><Words parts={[['Cybersecurity '],['Project Quotation','c'],[' Builder']]}/></h1><p className="lead" data-r>Configure your assessment scope, target parameters, and delivery requirements to receive a real-time, transparent commercial proposal.</p><div className="row" data-r><Btn to="/contact" v="ghost">Schedule Consultation</Btn></div></div></section>
 <section className="sec tight"><div className="wrap q-grid"><div className="q-left">
 <div className="panel" data-r><h2 className="step"><span>1</span>Client & Engagement Information</h2><div className="form">

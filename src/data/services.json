@@ -260,6 +260,54 @@
               "a": "Either an unencrypted/debug IPA build or a TestFlight invite allows us to perform full static binary inspection and dynamic runtime analysis."
             }
           ]
+        },
+        {
+          "id": "network-vapt",
+          "parentServiceId": "vapt-pentest",
+          "code": "NETWORK VAPT",
+          "title": "Network VAPT",
+          "badge": "INTERNAL & EXTERNAL",
+          "category": "security",
+          "timeline": "1–2 Weeks",
+          "passRate": "PTES Aligned",
+          "summary": "Penetration testing of internal and external networks, covering exposed services, firewalls, VPNs, Active Directory and segmentation.",
+          "deliverables": [
+            "External and internal attack surface mapping",
+            "Firewall, VPN and network device configuration review",
+            "Active Directory privilege escalation and lateral movement testing",
+            "Network segmentation validation",
+            "Remediation report and confirmatory re-test"
+          ],
+          "faqs": [
+            {
+              "q": "Will testing disrupt our network?",
+              "a": "Scope and testing windows are agreed in advance, and disruptive tests such as denial of service are excluded unless you request them."
+            }
+          ]
+        },
+        {
+          "id": "ai-pentesting",
+          "parentServiceId": "vapt-pentest",
+          "code": "AI PENTEST",
+          "title": "AI Penetration Testing",
+          "badge": "LLM & AI AGENTS",
+          "category": "security",
+          "timeline": "1–2 Weeks",
+          "passRate": "OWASP LLM Top 10",
+          "summary": "Security testing of AI applications, chatbots and agents against prompt injection, data leakage, unsafe tool use and model abuse.",
+          "deliverables": [
+            "Direct and indirect prompt injection testing",
+            "Sensitive data and system prompt leakage checks",
+            "Agent tool permission and excessive agency review",
+            "RAG pipeline and vector store access control testing",
+            "Remediation guidance and confirmatory re-test"
+          ],
+          "faqs": [
+            {
+              "q": "What do you need to test our AI application?",
+              "a": "Access to a test environment, test accounts for each role, and a short description of the models, data sources and tools it uses."
+            }
+          ]
         }
       ]
     },

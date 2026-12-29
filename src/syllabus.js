@@ -19,7 +19,7 @@ export function downloadSyllabusPDF(training, onNotify) {
     const subtitle = training.subtitle || '';
     const duration = training.duration || 'Flexible Batch';
     const price = training.price ? `From ${training.price}` : 'Inquire for Pricing';
-    const mode = training.mode || 'Live Labs & Dedicated Cloud Cyber Range';
+    const mode = 'Online Hands-On Training';
     const level = training.level || 'Intermediate to Advanced';
     const desc = training.description || training.summary || '';
     const modules = training.modules || [];
@@ -83,9 +83,10 @@ export function downloadSyllabusPDF(training, onNotify) {
     modules.forEach((mod) => {
       y -= 3;
       wrapText(`${mod.number}: ${mod.title}`, 82).forEach((l) => addLine(l, '/F1', 10, 14, 50));
-      (mod.topics || []).forEach((topic) => {
-        wrapText(`- ${topic}`, 88).forEach((tl, idx) => {
-          addLine(idx === 0 ? tl : `  ${tl}`, '/F2', 8.5, 12, 62);
+      (mod.topics || []).forEach((item) => {
+        const [depth, topic] = Array.isArray(item) ? item : [0, item];
+        wrapText(`- ${topic}`, 88 - depth * 4).forEach((tl, idx) => {
+          addLine(idx === 0 ? tl : `  ${tl}`, '/F2', 8.5, 12, 62 + depth * 14);
         });
       });
     });

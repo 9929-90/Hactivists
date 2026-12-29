@@ -10,7 +10,7 @@ const toForm=()=>document.getElementById('service-quote-form')?.scrollIntoView({
 return <div key={id}>
 <div className="crumbbar"><div className="wrap"><Link className="back" to="/"><Icon n="back" s={16}/>Back to Home</Link><div className="trail"><span>The Hacktivists</span><span>/</span><span className="cap">{s.category||'Service'}</span><span>/</span><b>{s.code||s.title}</b></div></div>
 {vapt&&parent?.subServices&&<div className="wrap"><div className="switch"><span>VAPT Scope:</span><Link className={s.id==='vapt-pentest'?'on':''} to="/services/vapt-pentest">All VAPT &amp; Pentesting</Link>{parent.subServices.map(x=><Link key={x.id} className={x.id===s.id?'on':''} to={'/services/'+x.id}>{x.title}</Link>)}</div></div>}</div>
-<section className="p-hero"><div className="glow g1"/><div className="wrap p-grid"><div>
+<section className="p-hero"><div className="wrap p-grid"><div>
 <div className="p-meta"><div className="ico"><Icon n={iconOf(s)}/></div><span className="badge">{s.badge}</span><span className="price">{s.passRate||'100% Audit Readiness'}</span></div>
 <h1 data-w>{s.title}</h1><p className="lead" data-r>{s.summary}</p>
 <div className="row" data-r><button className="btn btn-primary" onClick={toForm}><Icon n="spark" s={18}/>Get a Custom Audit Quote<Icon n="right" s={18}/></button><button className="btn btn-ghost" onClick={openConsult}><Icon n="phone" s={18}/>Speak with Lead Auditor</button></div></div>

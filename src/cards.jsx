@@ -1,20 +1,27 @@
 import React,{useEffect,useRef,useState} from 'react';
-import {Link} from 'react-router-dom';
+import {Link,useNavigate} from 'react-router-dom';
 import {iconOf} from './data.js';
 import {Icon} from './ui.jsx';
 import {openDemo} from './bus.js';
+import {img,SVC_PHOTO} from './images.js';
 const anim=(pop,i)=>pop?{}:{'data-r':'',style:{'--d':(i%3)*80+'ms'}};
 export function SvcCard({s,i=0,pop}){const[open,setOpen]=useState(false);const subs=s.subServices||[];
-return <article className={'card spot svc'+(pop?' pop':'')} {...anim(pop,i)}><div className="svc-top"><div className="ico"><Icon n={iconOf(s)}/></div><span className="badge">{s.badge}</span></div>
+return <article className={'card spot svc'+(pop?' pop':'')} {...anim(pop,i)}><div className="svc-ph"><img src={img(SVC_PHOTO[s.id],640)} alt="" loading="lazy" onError={e=>e.currentTarget.remove()}/></div><div className="svc-top"><div className="ico"><Icon n={iconOf(s)}/></div><span className="badge">{s.badge}</span></div>
 <h3><Link className="stretch" to={'/services/'+s.id}>{s.title}</Link></h3><p>{s.summary}</p>
 {subs.length>0&&<div className="subbox"><button type="button" className="vbtn" aria-expanded={open} onClick={()=>setOpen(!open)}><span><Icon n="layers" s={16}/>Select VAPT Scope ({subs.length})</span><Icon n="chev" s={16}/></button>
 {open&&<div className="vlist">{subs.map(x=><Link key={x.id} to={'/services/'+x.id}><span><Icon n={iconOf(x)} s={16}/>{x.title}</span><Icon n="right" s={14}/></Link>)}</div>}</div>}
 <div className="card-f"><span><Icon n="clock" s={15}/>{s.timeline}</span><span className="more">Explore Service<Icon n="right" s={16}/></span></div></article>}
 export function TCard({t,i=0,pop}){
-return <article className={'card spot tcard'+(pop?' pop':'')} {...anim(pop,i)}><div className="t-top"><div className="t-l"><div className="ico sm"><Icon n="terminal" s={16}/></div>{t.code&&<span className="code">{t.code}</span>}</div>{t.price&&<span className="price">From {t.price}</span>}</div>
-<span className="badge">{t.badge}</span><h3>{t.title}</h3><p>{t.summary}</p>
-<div className="t-meta"><span><Icon n="clock" s={15}/>{t.duration}</span><span>{t.level||'Intermediate'}</span></div>
-<div className="t-btns"><Link className="btn btn-primary btn-sm" to={'/training/'+t.id}>CHECK NOW<Icon n="right" s={16}/></Link><button type="button" className="btn btn-ghost btn-sm" onClick={()=>openDemo(t)}><Icon n="spark" s={16}/>FREE DEMO</button></div></article>}
+const navigate=useNavigate();
+const open=()=>navigate('/training/'+t.id);
+return <article className={'gc gc'+i%6} role="link" tabIndex={0} aria-label={'View course: '+t.title} onClick={open} onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();open()}}} {...anim(pop,i)}>
+<div className="gc-ico"><Icon n={iconOf(t)} s={24}/></div>
+<h3>{t.title}</h3>
+<p className="gc-sum">{t.summary||t.subtitle||'Practical, instructor-led cybersecurity training with hands-on lab experience.'}</p>
+<p className="gc-meta">{[t.code,t.modules?.length&&t.modules.length+' modules',t.duration].filter(Boolean).join(' · ')}</p>
+<div className="gc-foot"><span className="gc-more">Learn more <Icon n="arrow" s={15}/></span><button type="button" onClick={e=>{e.stopPropagation();openDemo(t)}}>Free demo</button></div>
+</article>}
+
 
 const IND={Manufacturing:'server',Finance:'lock',Government:'building',Energy:'zap',Healthcare:'activity',Insurance:'shieldcheck',Media:'radio',"Real Estate":'compass',Technology:'terminal',Retail:'users'};
 export function Slider({items}){const ref=useRef();const hold=useRef(false);

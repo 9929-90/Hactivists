@@ -1,0 +1,397 @@
+
+/* ===== Global contrast + floating glass navigation =====
+   Loaded last so these semantic surface rules win over legacy color overrides. */
+:root{
+  --visibility-dark:#101522;
+  --visibility-dark-text:#f7f8ff;
+  --visibility-dark-muted:#c3c9da;
+  --visibility-light:#111827;
+  --visibility-light-muted:#526174;
+}
+
+/* Floating navbar inspired by the supplied Markabs reference. */
+.hdr,.hdr.sc{
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;
+  backdrop-filter:none!important;
+  z-index:300!important;
+}
+.hdr .wrap.hdr-in{
+  position:relative!important;
+  isolation:isolate;
+  width:calc(100% - 48px)!important;
+  max-width:1410px!important;
+  height:74px!important;
+  min-height:74px!important;
+  margin:16px auto 0!important;
+  padding:0 16px 0 22px!important;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:24px;
+  background:rgba(19,22,45,.82)!important;
+  border:1px solid rgba(180,188,235,.22)!important;
+  border-radius:20px!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  -webkit-backdrop-filter:blur(22px) saturate(145%)!important;
+  backdrop-filter:blur(22px) saturate(145%)!important;
+}
+.hdr .wrap.hdr-in:before{
+  content:""!important;
+  display:block!important;
+  position:absolute!important;
+  inset:0!important;
+  z-index:-1!important;
+  border-radius:inherit!important;
+  pointer-events:none!important;
+  background:radial-gradient(70% 160% at 50% 0,rgba(88,94,190,.18),transparent 76%)!important;
+}
+.hdr .logo{flex:none}
+.hdr .logo img{height:34px!important;width:auto}
+.hdr .nav.dsk{gap:clamp(18px,2.3vw,38px)!important}
+.hdr .nav.dsk>a,.hdr .dd-l,
+.hdr .hdr-act .tel,.hdr .hdr-act .tel span{
+  color:#f4f5ff!important;
+  opacity:1!important;
+  font-weight:600!important;
+}
+.hdr .nav.dsk>a,.hdr .dd-l{font-size:15px!important}
+.hdr .nav.dsk>a:hover,.hdr .nav.dsk>a.active,
+.hdr .dd-l:hover,.hdr .dd-l.active,.hdr .dd:hover .dd-l{color:#fff!important}
+.hdr .hdr-act{gap:16px!important}
+.hdr .hdr-act .btn,.hdr .mob-act .btn{
+  min-height:48px!important;
+  border-radius:14px!important;
+  padding-inline:22px!important;
+  background:#6262ed!important;
+  border:1px solid #7777ff!important;
+  color:#fff!important;
+  box-shadow:0 5px 18px rgba(83,83,235,.2);
+}
+.hdr .hdr-act .btn:hover,.hdr .mob-act .btn:hover{background:#7070fa!important}
+.hdr .qrow{color:#fff}
+.hdr .qrow a{color:#e8eaff!important}
+.hdr .dd-m{background:#fff!important;color:#172333!important;border:1px solid #e0e5ed!important}
+.hdr .dd-m a,.hdr .dd-m b,.hdr .dd-m h5{color:#172333!important}
+@media(max-width:1023px){
+  .hdr .wrap.hdr-in{
+    width:calc(100% - 24px)!important;
+    height:60px!important;min-height:60px!important;
+    margin:10px auto 0!important;padding:0 12px 0 16px!important;
+    border-radius:16px!important;
+  }
+  .hdr .logo img{height:30px!important}
+  .hdr .mob-act .btn{min-height:38px!important;padding-inline:14px!important}
+}
+@media(min-width:1024px){:root{--hh:104px}.hdr{height:104px!important}}
+
+/* Dark surfaces: force accessible light typography, including nested content. */
+body .hero,
+body .ftr,
+body .surface-dark,
+body .panel.dark,
+body .panel[data-theme="dark"],
+body .sec.dark,
+body section.dark,
+body .gc,
+body .tc-dense,
+body .drawer,
+body .mbar{
+  color:var(--visibility-dark-text)!important;
+}
+body .hero :is(h1,h2,h3,h4,h5,p,span,li,small,b,strong,label,a,.lead,.sub,.tag),
+body .ftr :is(h1,h2,h3,h4,h5,p,span,li,small,b,strong,dt,dd,a,label),
+body .surface-dark :is(h1,h2,h3,h4,h5,p,span,li,small,b,strong,a,label),
+body .panel.dark :is(h1,h2,h3,h4,h5,p,span,li,small,b,strong,a,label),
+body .panel[data-theme="dark"] :is(h1,h2,h3,h4,h5,p,span,li,small,b,strong,a,label),
+body .sec.dark :is(h1,h2,h3,h4,h5,p,span,li,small,b,strong,a,label),
+body section.dark :is(h1,h2,h3,h4,h5,p,span,li,small,b,strong,a,label),
+body .gc :is(h1,h2,h3,h4,h5,p,span,li,small,b,strong,a,label),
+body .tc-dense :is(h1,h2,h3,h4,h5,p,span,li,small,b,strong,a,label),
+body .drawer :is(a,summary,span,small,b,strong),
+body .mbar :is(a,span){
+  color:var(--visibility-dark-text)!important;
+}
+body .hero :is(.lead,.sub,.tagline,.strip li,.hstats span,.hlist small),
+body .ftr :is(.mut,.note),
+body .surface-dark :is(.mut,.sub,.lead),
+body .panel.dark :is(.mut,.sub,.lead),
+body .sec.dark :is(.mut,.sub,.lead),
+body .gc .gc-meta,body .gc .gc-sum,
+body .tc-dense .tc-summary,body .tc-dense .tc-meta span{
+  color:var(--visibility-dark-muted)!important;
+}
+body .hero .tag{color:#72d8ff!important}
+body .hero .btn-primary,body .ftr .btn-primary{color:#fff!important}
+
+/* Light content surfaces: restore dark typography on white / pale backgrounds. */
+body .sec:not(.dark):not(.surface-dark),
+body .sec.alt:not(.dark){
+  color:var(--visibility-light)!important;
+}
+body .sec:not(.dark):not(.surface-dark) :is(h1,h2,h3,h4,h5),
+body .sec.alt:not(.dark) :is(h1,h2,h3,h4,h5){
+  color:var(--visibility-light)!important;
+}
+body .sec:not(.dark):not(.surface-dark) :is(p,li,label,small,b,strong,span,dt,dd),
+body .sec.alt:not(.dark) :is(p,li,label,small,b,strong,span,dt,dd){
+  color:var(--visibility-light-muted)!important;
+}
+body .sec:not(.dark):not(.surface-dark) .tag,
+body .sec.alt:not(.dark) .tag{color:#087eaa!important}
+body .sec:not(.dark):not(.surface-dark) .card,
+body .sec:not(.dark):not(.surface-dark) .panel,
+body .sec:not(.dark):not(.surface-dark) .bn-c,
+body .sec:not(.dark):not(.surface-dark) .faq,
+body .sec:not(.dark):not(.surface-dark) .how-c{
+  background-color:#fff;
+  color:var(--visibility-light)!important;
+}
+body .sec:not(.dark):not(.surface-dark) .card :is(h1,h2,h3,h4,h5),
+body .sec:not(.dark):not(.surface-dark) .panel :is(h1,h2,h3,h4,h5),
+body .sec:not(.dark):not(.surface-dark) .bn-c :is(h1,h2,h3,h4,h5),
+body .sec:not(.dark):not(.surface-dark) .faq :is(h1,h2,h3,h4,h5),
+body .sec:not(.dark):not(.surface-dark) .how-c :is(h1,h2,h3,h4,h5){
+  color:#172333!important;
+}
+body .sec:not(.dark):not(.surface-dark) .card :is(p,span,small,li),
+body .sec:not(.dark):not(.surface-dark) .panel :is(p,span,small,li),
+body .sec:not(.dark):not(.surface-dark) .bn-c :is(p,span,small,li),
+body .sec:not(.dark):not(.surface-dark) .faq :is(p,span,small,li),
+body .sec:not(.dark):not(.surface-dark) .how-c :is(p,span,small,li){
+  color:#526174!important;
+}
+/* Service cards are light cards in the main catalogue, not dark panels. */
+body .sec:not(.dark) .card.svc,
+body .sec:not(.dark) .card.svc :is(h1,h2,h3,h4,h5,p,span,small,b,strong,a,li,label){
+  color:#172333!important;
+}
+body .sec:not(.dark) .card.svc p{color:#526174!important}
+body .sec:not(.dark) .card.svc .more{color:#087eaa!important}
+body .sec:not(.dark) .card.svc .badge{color:#087eaa!important}
+
+/* Light hero variants and forms used on inner pages. */
+body :is(.cat-hero,.p-hero,.phero):not(.dark),
+body :is(.cat-hero,.p-hero,.phero):not(.dark) :is(h1,h2,h3,h4,h5,p,span,small,li){
+  color:#172333!important;
+}
+body :is(.cat-hero,.p-hero,.phero):not(.dark) .lead{color:#526174!important}
+body :is(input,select,textarea){color:#172333!important;background:#fff!important}
+body :is(input,select,textarea)::placeholder{color:#718096!important}
+
+/* ===== Follow-up visibility and full-width content pass ===== */
+/* Training catalogue cards intentionally use a dark surface: keep every text element white. */
+body .tc-dense,
+body .tc-dense :is(h1,h2,h3,h4,h5,p,span,small,b,strong,a,li,label,em),
+body .tc-dense h3 a,
+body .tc-dense .tc-cat,
+body .tc-dense .tc-summary,
+body .tc-dense .tc-meta span,
+body .tc-dense .tc-out,
+body .tc-dense .tc-out button{
+  color:#fff!important;
+}
+body .tc-dense .tc-summary,
+body .tc-dense .tc-meta span{color:#e1e7f0!important}
+body .tc-dense .tc-cat{color:#e7eaff!important}
+body .tc-dense .tc-out{border-color:rgba(255,255,255,.2)!important}
+
+/* Industry marquee cards also use dark surfaces and need high-contrast white copy. */
+body .marq .ind,
+body .marq .ind :is(h1,h2,h3,h4,h5,p,span,small,b,strong,a,i){color:#fff!important}
+body .marq .ind p{color:#e1e7f0!important}
+body .marq .ind .ind-n{color:#8de3ff!important}
+
+/* Remove decorative minimal technology artwork across all routes; retain functional UI icons. */
+body :is(.artw,.art,.hx-shield,.mg,.iso,.hero-art,.tech-illustration,.tech-art,.page-illustration,.illustration),
+body :is(.hero,.p-hero,.cat-hero,.phero) > :is(.beam,.glow),
+body :is(.hero,.p-hero,.cat-hero,.phero) .beam,
+body :is(.hero,.p-hero,.cat-hero,.phero) .glow{display:none!important}
+body .ind{padding-top:0!important}
+body .ind.lo{margin-top:0!important}
+
+/* Let page content use the available viewport width instead of narrow editorial columns. */
+body .wrap,
+body .wrap.narrow,
+body .wrap:where(.narrow){width:100%!important;max-width:none!important;margin-inline:auto!important;padding-inline:clamp(18px,3.2vw,56px)!important}
+body .sh,body .center{max-width:none!important}
+body .p-grid,body .curr-g,body .ftr-grid{width:100%;max-width:none!important}
+body .sec>.wrap,body .hero>.wrap,body .p-hero>.wrap{max-width:none!important}
+@media(max-width:640px){
+  body .wrap,body .wrap.narrow{padding-inline:18px!important}
+}
+
+/* Keep dark text on genuinely light panels/sections, including nested card content. */
+body .sec:not(.dark):not(.surface-dark) .card:not(.tc-dense),
+body .sec:not(.dark):not(.surface-dark) .card:not(.tc-dense) :is(h1,h2,h3,h4,h5,p,span,small,b,strong,a,li,label){
+  color:#172333!important;
+}
+body .sec:not(.dark):not(.surface-dark) .card:not(.tc-dense) p,
+body .sec:not(.dark):not(.surface-dark) .card:not(.tc-dense) small{color:#526174!important}
+/* Dark training cards are the deliberate exception to the light-card rule. */
+body .sec:not(.dark):not(.surface-dark) .tc-dense,
+body .sec:not(.dark):not(.surface-dark) .tc-dense :is(h1,h2,h3,h4,h5,p,span,small,b,strong,a,li,label){color:#fff!important}
+
+/* ===== Card text, light-background text, full-width layout ===== */
+/* Overview sections use the full width now that the artwork is gone */
+body .ov{display:block}
+body .ov-t p{max-width:none}
+body .ov-ph{aspect-ratio:16/5}
+@media(min-width:900px){
+  body .ov-t{column-count:2;column-gap:clamp(32px,4vw,64px)}
+  body .ov-t>:is(.tag,h2,.ov-ph){column-span:all}
+}
+
+/* Dark hero with white text */
+html body .hero.bs{background:#0a1018!important}
+html body .hero.bs :is(h1,h2,p,span,b,li){color:#fff!important}
+
+/* Footer text stays readable; the large watermark keeps its original faint style */
+html body .ftr :is(h4,p,li,a,dt,dd,b,span){color:#d7e0eb!important}
+
+/* Compact black navigation bar */
+html body .hdr .wrap.hdr-in{background:#000!important;height:56px!important;min-height:56px!important;margin-top:10px!important;border-radius:14px!important}
+html body .hdr .logo img{height:28px!important}
+html body .hdr :is(.hdr-act,.mob-act) .btn{min-height:36px!important;height:36px;padding-inline:14px!important;border-radius:10px!important;font-size:13px}
+html body .hdr .nav.dsk>a,html body .hdr .dd-l,html body .hdr .hdr-act .tel,html body .hdr .hdr-act .tel span{font-size:14px!important}
+@media(min-width:1024px){:root{--hh:76px}html body .hdr{height:76px!important}}
+
+/* Light numbers and addresses in the contact boxes */
+html body .direct :is(b,.num){font-weight:300!important;font-size:1.05rem!important}
+html body .direct small{font-weight:400!important}
+
+/* Denser sections: less padding, heading and intro side by side */
+html body .sec{padding-block:clamp(32px,3.6vw,52px)}
+html body #root .sec [data-w] *{color:inherit!important}
+@media(min-width:900px){
+  html body .sh{display:grid;grid-template-columns:1.2fr 1fr;column-gap:48px;align-items:end;text-align:left;margin-bottom:24px}
+  html body .sh>.tag{grid-column:1/-1;justify-self:start}
+  html body .sh>:is(h2,p){margin:0}
+}
+html body .direct+.offices{margin-top:16px}
+
+/* Card text is white. The #root id is needed to outrank the light-section text rules above. */
+html body #root .gc,html body #root .gc *,
+html body #root .iv-c,html body #root .iv-c :is(h3,p){color:#fff!important}
+html body #root .gc .gc-foot button:hover,html body #root .gc .gc-foot button:focus-visible{background:#fff;color:#102033!important}
+html body #root .iv-c .iv-m,html body #root .iv-c .iv-m *{color:#142235!important}
+
+/* Narrower, see-through black navbar */
+html body .hdr .wrap.hdr-in{width:calc(100% - 32px)!important;max-width:1080px!important;margin-inline:auto!important;padding-inline:16px 10px!important;gap:16px!important;background:rgba(0,0,0,.68)!important;-webkit-backdrop-filter:blur(14px)!important;backdrop-filter:blur(14px)!important}
+html body .hdr .nav.dsk{gap:clamp(14px,1.8vw,28px)!important}
+@media(min-width:1024px) and (max-width:1100px){html body .hdr .hdr-act .tel{display:none!important}}
+
+/* Split hero with a glowing horizon */
+html body #root .hero.sx{min-height:100svh;display:flex;flex-direction:column;padding:var(--hh) 0 0;overflow:hidden;text-align:left;
+ background:radial-gradient(75% 55% at 50% 104%,#dceaf6 0,#6f93b5 30%,#1c2c3d 62%,transparent 100%),repeating-linear-gradient(90deg,transparent 0 119px,rgba(255,255,255,.035) 119px 120px),#090a0c!important}
+html body #root .hero.sx>.wrap{flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;padding-block:40px}
+html body #root .hero.sx .brand{font-size:clamp(44px,7.4vw,116px);font-weight:600;line-height:.98;letter-spacing:-.05em;margin:0;text-align:left}
+html body #root .hero.sx .brand>span{display:block}
+html body #root .sx-shield{width:.68em;height:.76em;margin-left:.12em;vertical-align:-.04em;fill:none;stroke:#9db7d0;stroke-width:3}
+html body #root .sx-shield :is(circle,path+circle+path){fill:#9db7d0;stroke:none}
+html body #root .hero.sx .tagline{display:flex;align-items:center;gap:14px;margin-top:28px;font-size:clamp(15px,1.3vw,19px);font-weight:400;text-align:left}
+html body #root .hero.sx .tagline:before{content:"";width:40px;height:1px;background:#8a94a0;flex:none}
+html body #root .hero.sx .lead{margin:0;max-width:44ch;text-align:left}
+html body #root .sx-stats{display:flex;gap:48px;margin-top:32px}
+html body #root .sx-stats p{margin:0}
+html body #root .sx-stats b{display:block;font-size:clamp(30px,3.4vw,50px);font-weight:300;line-height:1.1}
+html body #root .hero.sx .sx-stats span{color:#aab4c0!important;font-size:.85rem}
+html body #root .hero.sx .row{justify-content:flex-start;margin-top:30px;flex-wrap:wrap}
+html body #root .sx-horizon{position:relative;padding:54px 0 14px;border-top:1px solid rgba(255,255,255,.35)}
+html body #root .sx-horizon:before{content:"";position:absolute;left:18%;right:18%;top:0;height:300%;border:2px solid rgba(255,255,255,.35);border-radius:50%}
+html body #root .hero.sx .strip{position:relative;background:rgba(6,12,20,.55);border:0;margin:0;padding:16px 0}
+@media(max-width:860px){html body #root .hero.sx>.wrap{grid-template-columns:1fr}}
+html body #root .sx-shield{display:inline-block;max-width:none}
+html body #root .sx-horizon{width:100%;align-self:stretch}
+
+/* How it works: coloured timeline */
+html body #root .sec.fl{background:linear-gradient(#f8fbfc,#eaf2f7)!important;text-align:center}
+html body #root .fl h2{margin:0}
+html body #root .fl .fl-sub{margin:6px auto 36px}
+html body #root .fl ol{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;margin:0 auto;padding:0;max-width:1100px}
+html body #root .fl ol:before{content:"";position:absolute;left:0;right:0;top:45px;height:1px;background:#d5dde3}
+html body #root .fl ol:after{content:"";position:absolute;left:0;right:0;top:41px;height:9px;background:radial-gradient(circle 4.5px at 4.5px 50%,#cfd6dc 98%,transparent) left/100% 100% no-repeat,radial-gradient(circle 4.5px at calc(100% - 4.5px) 50%,#cfd6dc 98%,transparent)}
+html body #root .fl li{display:flex;flex-direction:column;align-items:center;margin:0;padding:0}
+html body #root .fl li:before{content:none}
+html body #root .fl-ic{position:relative;z-index:1;display:grid;place-items:center;width:90px;height:90px;border-radius:50%;margin-bottom:22px}
+html body #root .fl-ic svg{width:40px;height:40px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html body #root .fl li small{font-size:.75rem}
+html body #root .fl li h3{font-size:1.15rem;font-weight:500;margin:4px 0 8px}
+html body #root .fl li p{max-width:24ch;margin:0;font-size:.92rem}
+@media(max-width:760px){html body #root .fl ol{grid-template-columns:1fr 1fr;row-gap:36px}html body #root .fl ol:before,html body #root .fl ol:after{display:none}}
+@media(max-width:420px){html body #root .fl ol{grid-template-columns:1fr}}
+
+/* Get in touch: large underlined link with contact details in one row */
+html body #root .sec.git{background:#fafafa!important;padding-block:clamp(56px,8vw,120px)}
+html body #root .git-info{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:10px 36px;list-style:none;margin:0 0 clamp(44px,6vw,90px);padding:0}
+html body #root .git-info a{color:#000!important;font-weight:300;font-size:clamp(15px,1.4vw,20px);text-decoration:underline;text-underline-offset:4px;overflow-wrap:anywhere}
+html body #root .git-big{display:flex;align-items:center;gap:.3em;padding-bottom:.2em;border-bottom:3px solid #000;color:#000;font-size:clamp(36px,9.4vw,150px);font-weight:300;line-height:1.1;letter-spacing:-.02em;text-decoration:none}
+html body #root .git-big span{color:#000!important}
+html body #root .git-big svg{display:inline-block;flex:none;width:.6em;height:.6em;fill:none;stroke:#000;stroke-width:1.8;transition:translate .2s}
+html body #root .git-big:hover svg{translate:4px -4px}
+html body #root .git-big{justify-content:space-between;font-size:clamp(34px,12.2vw,240px);white-space:nowrap}
+
+/* Mobile: quick-access tags and bottom call bar are removed */
+@media(max-width:1023px){:root{--hh:76px}}
+html body{padding-bottom:0!important}
+
+/* FAQ */
+html body #root .sec.qa-s{background:linear-gradient(#fdfdfd,#e4e4e6)!important;text-align:center}
+html body #root .qa-pill{display:inline-block;margin:0 0 14px;padding:4px 14px;border-radius:99px;background:#fff;border:1px solid #e3e3e6;font-size:.72rem}
+html body #root .qa-s h2{margin:0 0 34px;font-size:clamp(30px,4.2vw,52px);font-weight:450;letter-spacing:-.035em}
+html body #root .qa{display:grid;gap:8px;max-width:820px;margin:0 auto;text-align:left}
+html body #root .qa-i{border-radius:22px;background:rgba(255,255,255,.55);border:1px solid rgba(0,0,0,.05)}
+html body #root .qa-i.open{background:#fff;border-color:#c9cdf5;box-shadow:0 8px 28px rgba(40,40,90,.08)}
+html body #root .qa button{display:flex;align-items:center;gap:14px;width:100%;padding:12px 12px 12px 16px;background:none;border:0;cursor:pointer;text-align:left;color:#111}
+html body #root .qa-n{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:#fff;border:1px solid #e3e3e6;font-size:.7rem}
+html body #root .qa-q{flex:1;font-weight:550;font-size:.95rem}
+html body #root .qa-t{flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(#fff,#fff) center/12px 2px no-repeat,linear-gradient(#fff,#fff) center/2px 12px no-repeat,#0b0b0d}
+html body #root .qa-i.open .qa-t{background:linear-gradient(#111,#111) center/12px 2px no-repeat,#fff;border:1px solid #dcdde6}
+html body #root .qa-a{padding:0 56px 20px 54px;font-size:.9rem;line-height:1.7;color:#55575f}
+html body #root .qa-end{margin-top:28px}
+html body #root .qa-end p{margin:0 0 4px;font-size:.85rem}
+html body #root .qa-end button{background:none;border:0;cursor:pointer;font-weight:650;text-decoration:underline;color:#111}
+html body #root .qa .qa-q{color:#111!important}
+
+/* Contact page: everything in one desktop screen */
+html body #root .sec.ct{box-sizing:border-box;display:flex;align-items:center;min-height:100svh;background:#fff!important;padding:calc(var(--hh) + 12px) 0 16px}
+html body #root .ct .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;max-width:1120px!important}
+html body #root .ct h1{margin:0 0 8px;font-size:clamp(26px,4.4vh,40px);font-weight:600;line-height:1.15;letter-spacing:-.025em}
+html body #root .ct header p{margin:0 0 clamp(12px,2.4vh,24px);font-size:14px;line-height:1.55}
+html body #root .ct ul{display:grid;gap:clamp(6px,1.4vh,14px);list-style:none;margin:0;padding:0}
+html body #root .ct li{display:flex;align-items:center;gap:12px;margin:0;font-size:13px;line-height:1.45}
+html body #root .ct li>i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:9px;background:#f3f3f4;color:#111}
+html body #root .ct li a{color:#111!important;overflow-wrap:anywhere}
+html body #root .ct address{font-style:normal}
+html body #root .ct address small{display:block;font-size:11.5px;color:#6b6f78!important}
+html body #root .ct-form{background:#f3f3f4;border-radius:18px;padding:clamp(16px,2.8vh,28px)}
+html body #root .ct-form .form{display:grid;gap:clamp(8px,1.6vh,16px);margin:0}
+html body #root .ct-form .f2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+html body #root .ct-form label{display:block;margin:0;font-size:13px;line-height:1.4}
+html body #root .ct-form label .rq{display:inline;margin-left:3px}
+html body #root .ct-form :is(input,select,textarea){display:block;box-sizing:border-box;width:100%;height:40px;min-height:0;margin:5px 0 0;padding:0 12px;font-size:14px;background:#fff;border:1px solid transparent;border-radius:9px}
+html body #root .ct-form textarea{height:clamp(64px,12vh,120px);padding:10px 12px;resize:none}
+html body #root .ct-form :is(input,select,textarea):focus-visible{border-color:#111;outline:2px solid #111}
+html body #root .ct-form .f-foot{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center}
+html body #root .ct-form .btn-primary{background:#232428!important;border-color:#232428!important;color:#fff!important;border-radius:10px}
+html body #root:has(.sec.ct) .ftr{display:none}
+@media(max-width:860px){html body #root .ct .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){html body #root .ct-form .f2{grid-template-columns:1fr}}
+
+/* Course page: dark text in the details card */
+html body #root .mcard,html body #root .mcard :is(h4,small,b,span){color:#111827!important;opacity:1;visibility:visible}
+html body #root .mcard small{color:#526174!important}
+html body #root .mcard .mrow>svg{color:#0078b9}
+
+/* Course modules: inner padding and space between rows */
+html body #root .curr-l{display:flex;flex-direction:column;gap:14px}
+html body #root .curr-l .cm{margin:0;background:#fff}
+html body #root .curr-l .cm h3{margin:0}
+html body #root .curr-l .cm-t{box-sizing:border-box;padding:18px 24px!important;background:#fff}
+html body #root .curr-l .cm-b ul{margin:0;padding:4px 24px 14px!important}
+html body #root .curr-l .cm-sec{margin:14px 0 2px}
+html body #root .curr-l .cm-end{padding:20px 24px}
+@media(max-width:520px){html body #root .curr-l .cm-t{padding:14px 16px!important}html body #root .curr-l .cm-b ul{padding:4px 16px 12px!important}}
+html body #root .curr-l .cm :is(.cm-n,small){color:#111827!important}html body #root .curr-l .cm small em{color:#526174!important}
